@@ -1,13 +1,20 @@
 # FDTD transmission line simulation
 
-[Read the project report (AWP.pdf)](AWP.pdf)
+[Read the original project report](AWP.pdf)
 
-This MATLAB project uses the finite-difference time-domain (FDTD) method to compare voltage and current propagation on lossless and lossy transmission lines.
+Compare voltage and current pulses on a 10 m transmission line. The two MATLAB scripts reproduce Listings 1 and 2 from the AWP report with PDF spacing, quotes and scientific notation restored.
 
-## How to interpret the simulation
+| Run in MATLAB | Model | Grid spacing | Steps | Output |
+| --- | --- | --- | --- | --- |
+| `lossless_new` | Ideal line | 0.02 m | 800 | lossless_wave.avi |
+| `lossy` | R = 5 ohm/m, G = 0.001 S/m | 0.04 m | 600 | lossy_wave.avi |
 
-FDTD divides the line into short sections and updates voltage and current at alternating positions and time steps. Compare the waveform amplitude at successive positions to see how losses affect the travelling wave. Reflections also depend on the load at the end of the line.
+## Run a comparison
 
-## Files and reproducibility
+1. Open this folder in desktop MATLAB. Save any workspace data first. Each script clears variables and closes figures.
+2. Run one script at a time. Keep the figure visible during video capture. Each run writes an AVI file in the working folder. Rename it before another run to keep it.
+3. Change `load_type` from `'short'` to `'open'` or `'matched'` and repeat. Compare the polarity of the returning voltage pulse. A short inverts the reflection and an open preserves its polarity.
 
-The repository contains the report and this README. No standalone MATLAB script or live script is included, so there is no file to run directly in MATLAB from this checkout.
+Both models use 550 nH/m and 100 pF/m. Compare at equal physical times because the time steps differ. The matched boundary follows the report's discrete approximation. Some residual reflection is possible.
+
+The scripts passed static MATLAB lint checks. Runtime and video capture have not been verified in MATLAB.
