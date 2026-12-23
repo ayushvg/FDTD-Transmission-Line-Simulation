@@ -1,0 +1,4 @@
+*.asv
+*.m~
+/lossless_wave.avi
+/lossy_wave.avi
